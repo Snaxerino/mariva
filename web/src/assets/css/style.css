@@ -1,0 +1,281 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@layer base {
+    html.app-shell,
+    body.app-shell {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body.app-shell #app {
+        height: 100%;
+    }
+
+    ::selection {
+        background-color: var(--color-blue-500/30);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+    textarea {
+        caret-color: var(--color-blue-500);
+    }
+
+    button:not(:disabled),
+    input[type="button"]:not(:disabled),
+    input[type="submit"]:not(:disabled),
+    input[type="reset"]:not(:disabled) {
+        cursor: pointer;
+    }
+    button:disabled,
+    input[type="button"]:disabled,
+    input[type="submit"]:disabled,
+    input[type="reset"]:disabled {
+        cursor: not-allowed;
+    }
+    input:disabled,
+    textarea:disabled,
+    select:disabled,
+    button:disabled {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+}
+
+.shadow-badge {
+    box-shadow:
+        0 1px 1px 0 var(--color-white) inset,
+        0 1px 1px 0 rgba(0, 0, 0, 0.06),
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+
+/* Buttons ------------------------------------------------------------------------------------------------ */
+.shadow-btn-primary {
+    box-shadow:
+        0 1px 2px 0 rgba(28, 78, 244, 0.24),
+        0 -1px 0 0 rgba(0, 0, 0, 0.16) inset,
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset;
+    text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+@utility shadow-btn-secondary {
+    box-shadow:
+        0 1px 1px 0 var(--color-white) inset,
+        0 1px 1px 0 rgba(0, 0, 0, 0.06),
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+
+@utility badge-neutral-950\/8 {
+    display: inline-block;
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in oklab, var(--color-neutral-950) 8%, transparent);
+    padding-inline: 0.25rem;
+    padding-block: 0.125rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--color-neutral-950);
+}
+
+.shadow-btn-secondary span {
+    background-color: var(--color-neutral-800);
+    color: transparent;
+    text-shadow:
+        0 1px 0 0 var(--color-white),
+        0 2px 1px 0 var(--color-neutral-950) inset;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+}
+
+.shadow-btn-danger {
+    box-shadow:
+        0 1px 2px 0 rgba(243, 76, 57, 0.24),
+        0 -1px 0 0 rgba(0, 0, 0, 0.16) inset,
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset;
+    text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Inputs ------------------------------------------------------------------------------------------------ */
+
+.input-shadow {
+    box-shadow:
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+
+.input-shadow:focus-within {
+    box-shadow: 0 0 0 1.5px var(--color-blue-500);
+}
+
+.input-shadow[data-state="open"] {
+    box-shadow: 0 0 0 1.5px var(--color-blue-500);
+}
+
+/* Selects ------------------------------------------------------------------------------------------------ */
+
+.select-shadow {
+    box-shadow:
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+.select-shadow-content {
+    box-shadow:
+        0 2px 3px 0 rgba(0, 0, 0, 0.06),
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+
+button.select-shadow[data-state="open"] {
+    box-shadow: 0 0 0 1.5px var(--color-blue-500);
+}
+
+.select-panel-enter-active,
+.select-panel-leave-active {
+    transition:
+        opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.select-panel-enter-from,
+.select-panel-leave-to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+}
+
+.select-panel-enter-to,
+.select-panel-leave-from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.user-menu-dropdown-enter-active,
+.user-menu-dropdown-leave-active {
+    transition:
+        opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.user-menu-dropdown-enter-from,
+.user-menu-dropdown-leave-to {
+    opacity: 0;
+    transform: translateY(-0.375rem) scale(0.97);
+}
+
+.user-menu-dropdown-enter-to,
+.user-menu-dropdown-leave-from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Input icons hide ------------------------------------------------------------------------------------------------ */
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+    padding-inline-end: 0;
+}
+
+.input-shadow input[type="date"]::-webkit-datetime-edit,
+.input-shadow input[type="time"]::-webkit-datetime-edit,
+.input-shadow input[type="datetime-local"]::-webkit-datetime-edit {
+    color: inherit;
+}
+
+.input-shadow input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.input-shadow input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+.input-shadow input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+    color: inherit;
+}
+
+input[type="time"]::-webkit-clear-button,
+input[type="time"]::-webkit-inner-spin-button {
+    display: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.shadow-card {
+    box-shadow:
+        0 2px 3px 0 rgba(0, 0, 0, 0.06),
+        0 1px 2px 0 rgba(0, 0, 0, 0.24),
+        0 0 0 1px var(--color-neutral-200);
+}
+
+[data-sonner-toaster] {
+    z-index: 80 !important;
+}
+
+.scrollbar-transparent {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.scrollbar-transparent::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.scrollbar-transparent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar-transparent::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+}
+
+.scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* Modals (Teleport): painel entra de baixo para cima, sai de cima para baixo ------------------------------ */
+
+.modal-frame-enter-active,
+.modal-frame-leave-active {
+    transition: opacity 0.22s ease;
+}
+
+.modal-frame-enter-active .modal-frame-panel,
+.modal-frame-leave-active .modal-frame-panel {
+    transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+}
+
+.modal-frame-enter-from,
+.modal-frame-leave-to {
+    opacity: 0;
+}
+
+.modal-frame-enter-from .modal-frame-panel {
+    transform: translateY(1rem);
+    opacity: 0;
+}
+
+.modal-frame-leave-to .modal-frame-panel {
+    transform: translateY(0.75rem);
+    opacity: 0;
+}
